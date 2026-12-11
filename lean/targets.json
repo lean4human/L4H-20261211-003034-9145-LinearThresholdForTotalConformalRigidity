@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-003034-9145-LinearThresholdForTotalConformalRigidity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is there a constant $C < 1$ such that if a graph is $k$-conformally rigid for all $k \\le Cn$, then it is totally conformally rigid?",
+          "title": "Is there a linear threshold for total conformal rigidity?",
+          "value": "The question asks whether rigidity over an initial fraction of the Laplacian spectrum forces rigidity at every order, with one fraction for all graphs."
+        },
+        "zh": {
+          "statement": "是否存在常数 $C<1$，使得任何 $n$ 顶点图只要对所有满足 $1\\le k\\le n-1$ 且 $k\\le Cn$ 的整数 $k$ 都具有 $k$ 阶共形刚性，就具有全共形刚性？",
+          "title": "全共形刚性是否存在线性阈值？",
+          "value": "此题询问用对所有图统一选定的比例截取前若干阶时，这些阶的共形刚性能否推出全部阶的刚性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Henrique Assumpção",
+          "Gabriel Coutinho",
+          "Chris Godsil"
+        ],
+        "locator": "Section 9, printed page 20, first paragraph, third question",
+        "path": "README.md",
+        "prior_credit": "Assumpção, Coutinho, and Godsil posed the question in Section 9 and stated the complementary-index equivalence in Section 4. The accompanying derivation applies that observation to the threshold question.",
+        "revision": "ce47ddb21c5b08eec16db4330481ddf66afdec85",
+        "sha256": "aa549747db1185ef3eae1f94a7b9bc0eb40b8e176e561bd6de0e08625143f099"
+      },
+      "state": "preparing",
+      "target_digest": "41f74f64c6d3da890294a73f2ac1933160bfc322f088ccaf920532aac07d1e4c"
+    }
+  }
 }
