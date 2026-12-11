@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A value of one is excluded. The original question supplies a strict upper bound, with no additional lower bound on the constant.",
+      "clause": "universal-real-threshold",
+      "conclusion": "The proposition asserts that a uniform constant exists. The implication for each graph is affirmed by that same constant.",
+      "definitions": "The strict upper bound on the real constant and its independence from the graph state the uniform linear threshold.",
+      "dependencies": "The real product later in the antecedent uses the same real constant and the real coercion of the vertex count.",
+      "hypotheses": "The bound strictly below one belongs to the existential claim. The graph-specific premises are inside its scope.",
+      "nonvacuity": "The cutoff can give an empty prefix for a small graph. The universal implication still requires the full conclusion on such a graph.",
+      "quantifiers": "The outer existential chooses one real number before the universal quantifiers over graph order and graph.",
+      "scope_and_credit": "The existential threshold is the third explicit question in Section 9 of Assumpção, Coutinho, and Godsil’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The edge-existence premise excludes zero and one vertex. At two vertices the admissible order consists of one alone.",
+      "clause": "graph-domain",
+      "conclusion": "For every graph in that domain the prefix hypothesis entails rigidity at every admissible order.",
+      "definitions": "The finite index type labels the vertices. Lean simple graphs supply symmetry and the absence of loops.",
+      "dependencies": "Any finite vertex set of the stated size can be relabeled by the finite index type without changing any of the spectral sums.",
+      "hypotheses": "Connectivity and the existence of an adjacent pair precede the spectral antecedent, as required by the source domain.",
+      "nonvacuity": "The simple graph on two vertices with its single edge meets both graph premises and has the unique admissible all-ones weighting.",
+      "quantifiers": "The graph varies universally over each natural vertex count via a simple graph on a finite index type of that size.",
+      "scope_and_credit": "The domain comes from the opening paragraph of Section 1 on printed page one of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries are permitted. A graph with one edge has a single possible weight, which is one.",
+      "clause": "edge-simplex",
+      "conclusion": "Every valid assignment is included in the two extremum comparisons, including points on the boundary of the simplex.",
+      "definitions": "The predicate requires every coordinate to be nonnegative and their sum to equal the edge count. The distinguished vector is all ones.",
+      "dependencies": "Adjacency is symmetric and the endpoints are distinct, so exactly one increasing pair represents each original undirected edge.",
+      "hypotheses": "Both weight vectors appearing in each rigidity test are required to satisfy this closed simplex predicate.",
+      "nonvacuity": "The all-ones vector is admissible because each entry is nonnegative and summing one over the edge type gives its cardinality.",
+      "quantifiers": "The weight vector assigns a real coordinate to each undirected edge represented by its increasing ordered endpoints.",
+      "scope_and_credit": "The normalized nonnegative weight simplex appears in Section 1 on printed page two, before Definition 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edge of weight zero contributes a zero matrix. Exchanging the two endpoints negates each incidence factor and preserves the outer product.",
+      "clause": "weighted-laplacian",
+      "conclusion": "The expression gives the unnormalized weighted Laplacian with the same entries as equation one of the source.",
+      "definitions": "The incidence coordinate is the difference of the two endpoint indicators. The matrix sum forms the weighted outer products.",
+      "dependencies": "Real scalar multiplication is commutative, so each weighted outer product and their sum are symmetric and hence real Hermitian.",
+      "hypotheses": "The graph is simple and the edge type counts each undirected edge once. The spectral comparisons use weights with nonnegative entries.",
+      "nonvacuity": "For the all-ones weighting this construction recovers the ordinary graph Laplacian on the full vertex set.",
+      "quantifiers": "For each weight and each pair of vertices the matrix entry is a sum over all edges of the original graph.",
+      "scope_and_credit": "The incidence basis vectors and weighted Laplacian are defined in Section 1, printed page one, equation one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Boundary weights can disconnect the positive support graph and give more zeros. Only the first zero is omitted from the nontrivial list.",
+      "clause": "ordered-nontrivial-spectrum",
+      "conclusion": "The nontrivial list consists of the increasing entries from the second through the last, with any extra zeros retained.",
+      "definitions": "Reversing the descending Hermitian eigenvalue index gives increasing order. Index zero represents the first paper eigenvalue.",
+      "dependencies": "The Hermitian hypothesis justifies using the real sorted eigenvalue list. Positive semidefiniteness and zero row sums explain its first zero.",
+      "hypotheses": "For every admissible weight the quadratic form is nonnegative and the all-ones vertex vector lies in the kernel.",
+      "nonvacuity": "In the connected graph the all-ones edge weighting is admissible and gives a single trivial zero eigenvalue.",
+      "quantifiers": "At each weight the sorted spectrum has one entry for every vertex index, counting repeated eigenvalues.",
+      "scope_and_credit": "The ordering and treatment of multiplicity and zero weights come from Section 1 on printed page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the terms are the second-smallest and largest eigenvalues. At the final order both filters select the entire nontrivial list.",
+      "clause": "lower-upper-spectral-sums",
+      "conclusion": "The filters give the sums of the smallest and largest prescribed numbers of nontrivial eigenvalues in their respective order.",
+      "definitions": "The first filter selects zero-based indices one through the order. The second selects indices from the vertex count minus the order through the last.",
+      "dependencies": "The filters use the ascending indices obtained by reversing Mathlib’s descending Hermitian eigenvalue list.",
+      "hypotheses": "The stated range ensures that each filter selects exactly the specified number of terms and leaves out the trivial first eigenvalue.",
+      "nonvacuity": "For every graph in scope the vertex count is at least two, so both filters have at least one admissible choice of order.",
+      "quantifiers": "A natural index is tested only in the admissible positive range below the vertex count. The sums range over all finite spectrum indices.",
+      "scope_and_credit": "Definition 1.2 on printed page two specifies both spectral sums with their indicated meanings and order range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ties are allowed in both directions. The final order has equality for every admissible weight by the fixed trace.",
+      "clause": "two-extremum-inequalities",
+      "conclusion": "The smallest sum at an arbitrary weight is at most the uniform value. The largest sum at the uniform weight is at most the arbitrary value.",
+      "definitions": "Rigidity at one order is the conjunction of a maximum of the smaller spectral sum and a minimum of the larger sum at uniform weights.",
+      "dependencies": "The comparison uses the two sums at the same graph and order and the one all-ones weighting of its undirected edges.",
+      "hypotheses": "Each of the two weight vectors ranges over the same normalized closed simplex, with uniform weights admissible.",
+      "nonvacuity": "Taking one of the two arbitrary weights to be the uniform weighting shows that each inequality is enforced individually over the full simplex.",
+      "quantifiers": "The condition universally quantifies two independently chosen weight vectors, with an admissibility premise for each.",
+      "scope_and_credit": "The two inequality directions and the independent weights are quoted in substance from Definition 1.2 on printed page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the cutoff is itself an admissible integer, that order is included. Cutoffs below the first order leave an empty prefix.",
+      "clause": "prefix-hypothesis",
+      "conclusion": "The premise gives rigidity at all orders in this initial range and is the premise of the implication to total rigidity.",
+      "definitions": "The cutoff multiplies the real constant by the vertex count. The positive integer range is represented by a lower bound and a strict bound below the count.",
+      "dependencies": "Natural orders and vertex counts are coerced to real numbers only for the cutoff comparison, which needs no rounding convention.",
+      "hypotheses": "The tested orders satisfy both the admissible integer range and the weak comparison with the real cutoff.",
+      "nonvacuity": "For the witness one half documented in the written solution the prefix contains the first order for every eligible graph.",
+      "quantifiers": "The antecedent universally quantifies each admissible natural order for the graph already chosen under the real threshold.",
+      "scope_and_credit": "The weak linear cutoff is in the third question in Section 9. The admissible integer range comes from Definition 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The final order belongs to the conclusion. Its two sums both equal twice the edge count for all admissible weights.",
+      "clause": "total-rigidity-conclusion",
+      "conclusion": "The conclusion asserts the two spectral extremum properties at every admissible order for the graph in the assumption.",
+      "definitions": "Total conformal rigidity is rigidity at each order from Definition 1.2, using both inequalities at every order.",
+      "dependencies": "This conclusion uses the same weight simplex, matrix, sorted spectrum and rigid predicate as the prefix hypothesis.",
+      "hypotheses": "The graph domain and all tested orders below the cutoff are premises of the same implication.",
+      "nonvacuity": "Even for a two-vertex graph the conclusion asserts rigidity at its sole admissible order, which follows from the same trace identity.",
+      "quantifiers": "The consequent is universal over every natural order starting at one and ending one before the vertex count.",
+      "scope_and_credit": "Printed page three defines total rigidity. The Section 9 threshold question asks whether it follows under the stated prefix premise.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b1ac33a971c332f408e7eeeea576c569fbb2a470c7201474f1c0e5b529af1ff6",
+  "repository": "lean4human/L4H-20261211-003034-9145-LinearThresholdForTotalConformalRigidity",
+  "reviewer_operation": "site-review-eicOd4uR5QSINWQnBoDV-88IKLrFdIRIrccCy_h7Weo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the third explicit question on printed page twenty against the graph scope and Laplacian in Section 1, the admissible weights and ordered spectrum on page two, and Definition 1.2 across pages two and three. The frozen statement includes the one constant for all graphs, both inequalities with independent weights, the inclusive linear cutoff and the conclusion at every defined order. The same paragraph has two separately posed questions with distinct quantifiers and conclusions. The next paragraph asks for classifications of two different optima.",
+  "source_digest": "6791cc155867f02b9a24820552e3563dc5fce578938a4bffff8ff79ed436256e",
+  "target_id": "proposition"
+}
