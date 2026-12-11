@@ -35,3 +35,25 @@ The portal freezes the statement below and registers the exact [Lean target](../
     s_k(w)\le s_k(\mathbf 1)\quad\text{and}\quad S_k(\mathbf 1)\le S_k(u)
     $$
     for every $w,u\in\Delta_E$, where $\mathbf 1$ is the all-ones edge weighting. It is totally conformally rigid if this holds for every integer $1\le k\le n-1$.
+
+## Source attribution
+
+Authors: Henrique Assumpção, Gabriel Coutinho, Chris Godsil
+
+Location: Section 9, printed page 20, first paragraph, third question
+
+Assumpção, Coutinho, and Godsil posed the threshold question in Section 9 and gave the complementary-order equivalence in Section 4. The threshold follows by applying that relation to both spectral sums and using the constant sum of the nontrivial eigenvalues at the final order.
+
+Previous manuscript commit: `ce47ddb21c5b08eec16db4330481ddf66afdec85`
+
+## 中文题面
+
+是否存在常数 $C<1$，使得任何 $n$ 顶点图只要对所有满足 $1\le k\le n-1$ 且 $k\le Cn$ 的整数 $k$ 都具有 $k$ 阶共形刚性，就具有全共形刚性？
+
+## Mathematical value
+
+The question asks whether conformal rigidity at every order up to a fixed fraction of the vertex count guarantees conformal rigidity at every order, with one fraction for all graphs.
+
+## 中文价值说明
+
+此题询问用对所有图统一选定的比例截取前若干阶时，这些阶的共形刚性能否推出全部阶的刚性。
