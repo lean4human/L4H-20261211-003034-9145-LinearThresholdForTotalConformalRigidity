@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is there a constant $C < 1$ such that if a graph is $k$-conformally rigid for all $k \\le Cn$, then it is totally conformally rigid?",
+      "id": "universal-real-threshold",
+      "lean_fragment": "∃ C : ℝ, C < 1 ∧\n      ∀ (n : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G=(V,E)$ be any finite simple connected undirected graph with $n=|V|$ vertices and at least one edge. The real constant $C$ is chosen uniformly for all such $n$ and $G$. The orders $k$ in the hypothesis range over the integers with $1\\le k\\le n-1$ and $k\\le Cn$.",
+      "id": "graph-domain",
+      "lean_fragment": "G.Connected → (∃ a b : Fin n, G.Adj a b) →\n          (∀ k : ℕ, 1 ≤ k → k < n → (k : ℝ) ≤ C * (n : ℝ) → rigid k) →\n          ∀ k : ℕ, 1 ≤ k → k < n → rigid k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count each undirected edge once. The admissible weights belong to the closed simplex\n$$\n\\Delta_E=\\{w\\in\\mathbb R^E : w_e\\ge 0\\ \\text{for every } e\\in E,\\quad \\sum_{e\\in E}w_e=|E|\\}.\n$$",
+      "id": "edge-simplex",
+      "lean_fragment": "let Edge := {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2}\n        letI : Fintype Edge := Fintype.ofFinite Edge\n        let uniform : Edge → ℝ := fun _ => 1\n        let validWeight : (Edge → ℝ) → Prop := fun w =>\n          (∀ e, 0 ≤ w e) ∧\n            Finset.univ.sum (fun e : Edge => w e) = (Fintype.card Edge : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $e_a$ for the standard basis vector at vertex $a$. Use the unnormalized weighted Laplacian\n$$\nL(w)=\\sum_{\\{a,b\\}\\in E}w_{\\{a,b\\}}(e_a-e_b)(e_a-e_b)^{\\mathsf T}.\n$$",
+      "id": "weighted-laplacian",
+      "lean_fragment": "let incidence : Edge → Fin n → ℝ := fun e v =>\n          (if v = e.val.1 then 1 else 0) - (if v = e.val.2 then 1 else 0)\n        let laplacian : (Edge → ℝ) → Matrix (Fin n) (Fin n) ℝ := fun w =>\n          Matrix.of fun row col =>\n            Finset.univ.sum fun e : Edge => w e * incidence e row * incidence e col",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "List its eigenvalues with multiplicity as $0=\\lambda_1(w)\\le\\cdots\\le\\lambda_n(w)$. The nontrivial spectrum consists of $\\lambda_2(w),\\ldots,\\lambda_n(w)$, including any further zeros. For $1\\le k\\le n-1$, let $s_k(w)$ and $S_k(w)$ be the sums of the smallest and largest $k$ entries of this spectrum, respectively.",
+      "id": "ordered-nontrivial-spectrum",
+      "lean_fragment": "let eigenvalue : (Edge → ℝ) → Fin n → ℝ := fun w i =>\n          let hermitian : (laplacian w).IsHermitian := by\n            change Matrix.conjTranspose (laplacian w) = laplacian w\n            apply Matrix.ext\n            intro row col\n            simp only [Matrix.conjTranspose_apply, star_trivial, laplacian, Matrix.of_apply]\n            apply Finset.sum_congr rfl\n            intro e _\n            exact mul_right_comm (w e) (incidence e col) (incidence e row)\n          -- Mathlib lists eigenvalues in decreasing order. Reverse the indices.\n          hermitian.eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm i.rev)\n        let smallestSum : (Edge → ℝ) → ℕ → ℝ := fun w k =>\n          Finset.univ.sum fun i : Fin n =>\n            if 0 < i.val ∧ i.val ≤ k then eigenvalue w i else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "List its eigenvalues with multiplicity as $0=\\lambda_1(w)\\le\\cdots\\le\\lambda_n(w)$. The nontrivial spectrum consists of $\\lambda_2(w),\\ldots,\\lambda_n(w)$, including any further zeros. For $1\\le k\\le n-1$, let $s_k(w)$ and $S_k(w)$ be the sums of the smallest and largest $k$ entries of this spectrum, respectively.",
+      "id": "lower-upper-spectral-sums",
+      "lean_fragment": "let smallestSum : (Edge → ℝ) → ℕ → ℝ := fun w k =>\n          Finset.univ.sum fun i : Fin n =>\n            if 0 < i.val ∧ i.val ≤ k then eigenvalue w i else 0\n        let largestSum : (Edge → ℝ) → ℕ → ℝ := fun w k =>\n          Finset.univ.sum fun i : Fin n =>\n            if n ≤ i.val + k then eigenvalue w i else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph is $k$-conformally rigid if\n$$\ns_k(w)\\le s_k(\\mathbf 1)\\quad\\text{and}\\quad S_k(\\mathbf 1)\\le S_k(u)\n$$\nfor every $w,u\\in\\Delta_E$, where $\\mathbf 1$ is the all-ones edge weighting. It is totally conformally rigid if this holds for every integer $1\\le k\\le n-1$.",
+      "id": "two-extremum-inequalities",
+      "lean_fragment": "let rigid : ℕ → Prop := fun k =>\n          ∀ (w u : Edge → ℝ), validWeight w → validWeight u →\n            smallestSum w k ≤ smallestSum uniform k ∧\n              largestSum uniform k ≤ largestSum u k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G=(V,E)$ be any finite simple connected undirected graph with $n=|V|$ vertices and at least one edge. The real constant $C$ is chosen uniformly for all such $n$ and $G$. The orders $k$ in the hypothesis range over the integers with $1\\le k\\le n-1$ and $k\\le Cn$.",
+      "id": "prefix-hypothesis",
+      "lean_fragment": "(∀ k : ℕ, 1 ≤ k → k < n → (k : ℝ) ≤ C * (n : ℝ) → rigid k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $w,u\\in\\Delta_E$, where $\\mathbf 1$ is the all-ones edge weighting. It is totally conformally rigid if this holds for every integer $1\\le k\\le n-1$.",
+      "id": "total-rigidity-conclusion",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → k < n → rigid k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d290a4c5efb6d8d09263c85250d6afa452c62785",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the graph domain, the normalized nonnegative edge weights, both spectral extremum conditions, and the order of the quantifiers. The written resolution shows that one half suffices.",
+      "credit": "Henrique Assumpção, Gabriel Coutinho, and Chris Godsil posed the threshold question and established the complementary-order equivalence in the same paper. The accompanying review record gives the written derivation of the threshold from that observation and the fixed spectral sum.",
+      "motivation": "The question asks whether checking conformal rigidity at every order up to a fixed fraction of the vertex count suffices for total rigidity across all graphs in scope.",
+      "statement": "Is there a constant $C < 1$ such that if a graph is $k$-conformally rigid for all $k \\le Cn$, then it is totally conformally rigid?",
+      "title": "Is there a linear threshold for total conformal rigidity?"
+    },
+    "zh": {
+      "contribution": "形式化命题明确了图的范围、归一化非负边权、谱两端的极值条件及量词次序。书面解答表明取二分之一已足够。",
+      "credit": "原题由 Henrique Assumpção、Gabriel Coutinho 和 Chris Godsil 提出。三位作者在同一篇论文中给出互补阶数的等价关系。评审记录所引书面解答利用这项观察和谱和恒定性推出统一阈值。",
+      "motivation": "这项提问考察能否对所有符合条件的图统一选定一个顶点数比例，只核查该比例以内各阶的共形刚性便可推出全共形刚性。",
+      "statement": "是否存在常数 $C<1$，使得任何 $n$ 顶点图只要对所有满足 $1\\le k\\le n-1$ 且 $k\\le Cn$ 的整数 $k$ 都具有 $k$ 阶共形刚性，就具有全共形刚性？",
+      "title": "全共形刚性是否存在线性阈值？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-003034-9145-LinearThresholdForTotalConformalRigidity",
+  "review_scope": {
+    "boundary_cases": "Zero weights are permitted and any extra zero eigenvalues remain in the spectral list. The weak cutoff includes an order at the endpoint. At the final order both spectral sums are constant and graphs with two vertices have that order alone.",
+    "correspondence": {
+      "conclusion": "For each graph satisfying the hypotheses, both spectral extremum inequalities hold at every integer order from one through one less than the vertex count.",
+      "correspondence": "The outer existential comes before the graph quantifiers. The closed simplex, incidence outer products, reversed spectral order, finite filters and weight quantifiers realize each definition, and the hypothesis and conclusion use the same rigidity predicate.",
+      "definitions": "Section 1 gives the normalized closed edge weight simplex, the unnormalized Laplacian and the ordered nontrivial spectrum. Definition 1.2 gives the two spectral sum inequalities and the continuation on page three defines total rigidity.",
+      "hypotheses": "Choose a single real constant strictly below one. For every finite simple connected undirected graph with at least one edge, assume rigidity at every admissible integer order up to the constant times its vertex count.",
+      "reviewer": "site-review-eicOd4uR5QSINWQnBoDV-88IKLrFdIRIrccCy_h7Weo",
+      "scope": "The review covers the original third question in Section 9, using the paper’s graph domain and weight conventions. The complementary-order observation before Proposition 4.5 is the basis for the written resolution.",
+      "source_statement": "The source is the third question of the first paragraph of Section 9 on printed page twenty of Total Conformal Rigidity in Graphs, arXiv version two."
+    },
+    "dependencies": "The target imports Mathlib for finite simple graphs, matrices, real numbers and Hermitian eigenvalues. The paper’s equation one and Definition 1.2 specify the definitions, and its Section 4 observation explains the written resolution.",
+    "domains": "The graph ranges over finite simple connected undirected graphs with at least one edge, with vertices labeled by a finite index type. Weights are real and nonnegative with sum equal to the edge count. Orders are the positive integers below the vertex count.",
+    "nonvacuity": "The graph premises have a two-vertex single-edge example, and uniform weights are always admissible. A constant of one half gives a nonempty tested prefix for every graph in scope.",
+    "preparer": "site-publication-d290a4c5efb6d8d09263c85250d6afa452c62785",
+    "reviewer": "site-review-eicOd4uR5QSINWQnBoDV-88IKLrFdIRIrccCy_h7Weo",
+    "source_sha256": "6791cc155867f02b9a24820552e3563dc5fce578938a4bffff8ff79ed436256e",
+    "target_digest": "41f74f64c6d3da890294a73f2ac1933160bfc322f088ccaf920532aac07d1e4c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Henrique Assumpção",
+      "Gabriel Coutinho",
+      "Chris Godsil"
+    ],
+    "locator": "Section 9, printed page 20, first paragraph, third question",
+    "path": "README.md",
+    "prior_credit": "Assumpção, Coutinho, and Godsil posed the threshold question in Section 9 and gave the complementary-order equivalence in Section 4. The threshold follows by applying that relation to both spectral sums and using the constant sum of the nontrivial eigenvalues at the final order.",
+    "revision": "d290a4c5efb6d8d09263c85250d6afa452c62785",
+    "sha256": "6791cc155867f02b9a24820552e3563dc5fce578938a4bffff8ff79ed436256e"
+  },
+  "source_digest": "6791cc155867f02b9a24820552e3563dc5fce578938a4bffff8ff79ed436256e",
+  "sources": {
+    "README.md": {
+      "sha256": "6791cc155867f02b9a24820552e3563dc5fce578938a4bffff8ff79ed436256e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∃ C : ℝ, C < 1 ∧\n      ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n        let Edge := {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2}\n        letI : Fintype Edge := Fintype.ofFinite Edge\n        let uniform : Edge → ℝ := fun _ => 1\n        let validWeight : (Edge → ℝ) → Prop := fun w =>\n          (∀ e, 0 ≤ w e) ∧\n            Finset.univ.sum (fun e : Edge => w e) = (Fintype.card Edge : ℝ)\n        let incidence : Edge → Fin n → ℝ := fun e v =>\n          (if v = e.val.1 then 1 else 0) - (if v = e.val.2 then 1 else 0)\n        let laplacian : (Edge → ℝ) → Matrix (Fin n) (Fin n) ℝ := fun w =>\n          Matrix.of fun row col =>\n            Finset.univ.sum fun e : Edge => w e * incidence e row * incidence e col\n        let eigenvalue : (Edge → ℝ) → Fin n → ℝ := fun w i =>\n          let hermitian : (laplacian w).IsHermitian := by\n            change Matrix.conjTranspose (laplacian w) = laplacian w\n            apply Matrix.ext\n            intro row col\n            simp only [Matrix.conjTranspose_apply, star_trivial, laplacian, Matrix.of_apply]\n            apply Finset.sum_congr rfl\n            intro e _\n            exact mul_right_comm (w e) (incidence e col) (incidence e row)\n          -- Mathlib lists eigenvalues in decreasing order. Reverse the indices.\n          hermitian.eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm i.rev)\n        let smallestSum : (Edge → ℝ) → ℕ → ℝ := fun w k =>\n          Finset.univ.sum fun i : Fin n =>\n            if 0 < i.val ∧ i.val ≤ k then eigenvalue w i else 0\n        let largestSum : (Edge → ℝ) → ℕ → ℝ := fun w k =>\n          Finset.univ.sum fun i : Fin n =>\n            if n ≤ i.val + k then eigenvalue w i else 0\n        let rigid : ℕ → Prop := fun k =>\n          ∀ (w u : Edge → ℝ), validWeight w → validWeight u →\n            smallestSum w k ≤ smallestSum uniform k ∧\n              largestSum uniform k ≤ largestSum u k\n        G.Connected → (∃ a b : Fin n, G.Adj a b) →\n          (∀ k : ℕ, 1 ≤ k → k < n → (k : ℝ) ≤ C * (n : ℝ) → rigid k) →\n          ∀ k : ℕ, 1 ≤ k → k < n → rigid k\n",
+    "state": "preparing",
+    "target_digest": "41f74f64c6d3da890294a73f2ac1933160bfc322f088ccaf920532aac07d1e4c"
+  },
+  "target_id": "proposition"
+}
