@@ -24,6 +24,30 @@
           "value": "此题询问用对所有图统一选定的比例截取前若干阶时，这些阶的共形刚性能否推出全部阶的刚性。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero weights are permitted and any extra zero eigenvalues remain in the spectral list. The weak cutoff includes an order at the endpoint. At the final order both spectral sums are constant and graphs with two vertices have that order alone.",
+        "correspondence": {
+          "conclusion": "For each graph satisfying the hypotheses, both spectral extremum inequalities hold at every integer order from one through one less than the vertex count.",
+          "correspondence": "The outer existential comes before the graph quantifiers. The closed simplex, incidence outer products, reversed spectral order, finite filters and weight quantifiers realize each definition, and the hypothesis and conclusion use the same rigidity predicate.",
+          "definitions": "Section 1 gives the normalized closed edge weight simplex, the unnormalized Laplacian and the ordered nontrivial spectrum. Definition 1.2 gives the two spectral sum inequalities and the continuation on page three defines total rigidity.",
+          "hypotheses": "Choose a single real constant strictly below one. For every finite simple connected undirected graph with at least one edge, assume rigidity at every admissible integer order up to the constant times its vertex count.",
+          "reviewer": "site-review-eicOd4uR5QSINWQnBoDV-88IKLrFdIRIrccCy_h7Weo",
+          "scope": "The review covers the original third question in Section 9, using the paper’s graph domain and weight conventions. The complementary-order observation before Proposition 4.5 is the basis for the written resolution.",
+          "source_statement": "The source is the third question of the first paragraph of Section 9 on printed page twenty of Total Conformal Rigidity in Graphs, arXiv version two."
+        },
+        "dependencies": "The target imports Mathlib for finite simple graphs, matrices, real numbers and Hermitian eigenvalues. The paper’s equation one and Definition 1.2 specify the definitions, and its Section 4 observation explains the written resolution.",
+        "domains": "The graph ranges over finite simple connected undirected graphs with at least one edge, with vertices labeled by a finite index type. Weights are real and nonnegative with sum equal to the edge count. Orders are the positive integers below the vertex count.",
+        "evidence": {
+          "audit_sha256": "fa23c7fd75ada34980c8428b61540e7d2b694a8e7a194663260431e517de32e7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b1ac33a971c332f408e7eeeea576c569fbb2a470c7201474f1c0e5b529af1ff6"
+        },
+        "nonvacuity": "The graph premises have a two-vertex single-edge example, and uniform weights are always admissible. A constant of one half gives a nonempty tested prefix for every graph in scope.",
+        "preparer": "site-publication-d290a4c5efb6d8d09263c85250d6afa452c62785",
+        "reviewer": "site-review-eicOd4uR5QSINWQnBoDV-88IKLrFdIRIrccCy_h7Weo",
+        "source_sha256": "6791cc155867f02b9a24820552e3563dc5fce578938a4bffff8ff79ed436256e",
+        "target_digest": "41f74f64c6d3da890294a73f2ac1933160bfc322f088ccaf920532aac07d1e4c"
+      },
       "source": {
         "authors": [
           "Henrique Assumpção",
@@ -36,7 +60,7 @@
         "revision": "d290a4c5efb6d8d09263c85250d6afa452c62785",
         "sha256": "6791cc155867f02b9a24820552e3563dc5fce578938a4bffff8ff79ed436256e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "41f74f64c6d3da890294a73f2ac1933160bfc322f088ccaf920532aac07d1e4c"
     }
   }
